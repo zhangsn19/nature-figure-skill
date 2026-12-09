@@ -3,10 +3,12 @@ from __future__ import annotations
 import sys
 import tempfile
 import unittest
+from xml.etree import ElementTree
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import matplotlib as mpl
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -31,12 +33,26 @@ class NatureStyleTests(unittest.TestCase):
             paths = save_figure(fig, Path(directory) / "figure")
             self.assertEqual({path.suffix for path in paths}, {".svg", ".pdf", ".png"})
             self.assertTrue(all(path.stat().st_size > 0 for path in paths))
+            svg = ElementTree.parse(Path(directory) / "figure.svg").getroot()
+            self.assertAlmostEqual(float(svg.get("width").removesuffix("pt")) * 25.4 / 72, 89, places=4)
+            with Image.open(Path(directory) / "figure.png") as png:
+                self.assertAlmostEqual(png.width, 89 / 25.4 * 600, delta=1)
+            for expected, ax in zip(("a", "b"), axes):
+                letter = ax.texts[0]
+                self.assertEqual(letter.get_text(), expected)
+                self.assertEqual(letter.get_fontsize(), 8)
+                self.assertEqual(letter.get_fontweight(), "bold")
+                self.assertEqual(letter.get_fontstyle(), "normal")
         plt.close(fig)
 
     def test_packaged_mplstyle_loads(self):
         with mpl.rc_context():
             plt.style.use(ROOT / "assets" / "nature.mplstyle")
             self.assertEqual(mpl.rcParams["svg.fonttype"], "none")
+            self.assertIsNone(mpl.rcParams["savefig.bbox"])
+            for key in ("font.size", "axes.labelsize", "axes.titlesize", "figure.titlesize", "figure.labelsize", "xtick.labelsize", "ytick.labelsize", "legend.fontsize"):
+                self.assertGreaterEqual(mpl.rcParams[key], 5)
+                self.assertLessEqual(mpl.rcParams[key], 7)
 
 
 if __name__ == "__main__":

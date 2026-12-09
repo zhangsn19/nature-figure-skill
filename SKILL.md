@@ -1,6 +1,6 @@
 ---
 name: nature-figure
-description: Create or refine publication-ready scientific data figures in a clean Nature/Science-like editorial style, including statistical plots, multi-panel layouts, and reproducible vector/high-resolution exports. Use for figures grounded in supplied research data; do not use for decorative scientific illustrations, graphical abstracts without quantitative data, or image manipulation that could alter scientific evidence.
+description: Create or refine publication-ready scientific data figures and methods schematics in a clean Nature/Science-like editorial style, including statistical plots, multi-panel layouts, and reproducible vector/high-resolution exports. Use for figures grounded in research data or documented experimental configurations; do not use for decorative scientific illustrations, graphical abstracts without quantitative data, or image manipulation that could alter scientific evidence.
 ---
 
 # Nature Figure
@@ -9,7 +9,8 @@ Turn the user's data and scientific intent into an accurate, restrained, publica
 
 ## Work from evidence
 
-- Inspect the source data, units, missingness, sample sizes, grouping, repeated measures, and uncertainty before plotting.
+- For a methods schematic, draw from the documented apparatus, dimensions, or processing steps. Distinguish approximate geometry from measured positions. Identify borrowed layouts by study and population.
+- For a data plot, inspect the source data, units, missingness, sample sizes, grouping, repeated measures, and uncertainty before plotting.
 - Never invent measurements, labels, replicates, statistical results, or biological meaning. Keep raw data unchanged and write transformations into the reproducible plotting script.
 - Ask only when an ambiguity would materially change the scientific claim. Otherwise make a conservative assumption and disclose it in the figure notes.
 - Prefer plots that reveal distributions and individual observations. Avoid a bar chart of means when a dot, box, violin, interval, or estimation plot communicates the data better.
@@ -19,9 +20,9 @@ Turn the user's data and scientific intent into an accurate, restrained, publica
 
 Unless the user requests otherwise, deliver:
 
-1. An editable plotting script that reads the original data.
+1. An editable script that reads the original data or draws the documented configuration.
 2. SVG and PDF vector outputs, plus a 600 dpi PNG preview.
-3. A short notes file recording input files, transformations, statistics, sample-size definition, uncertainty meaning, and any assumptions.
+3. Brief figure notes recording sources and assumptions, plus transformations, statistics, and uncertainty definitions when applicable.
 
 Use `scripts/nature_style.py` from the skill directory to set typography, dimensions, panel labels, significance brackets, and exports. For a straightforward single-panel CSV/TSV/XLSX plot, `scripts/plot_data.py` can generate the package directly; use `--help` before running it. For multi-panel or domain-specific figures, import the style helper into a custom script rather than forcing the data through the generic CLI.
 

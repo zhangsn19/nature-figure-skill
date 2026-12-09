@@ -19,6 +19,7 @@
 
 - The script runs from the documented input and regenerates the outputs.
 - SVG/PDF are editable; PNG is exported at 600 dpi unless the target requires otherwise.
-- Fonts are embedded or use safe substitutions, and raster components meet the requested effective resolution.
+- For Nature figures, measure the exported PDF page box or SVG viewport in millimetres. Check the placed figure at its final manuscript scale, including the 5–7 pt text and 8 pt bold lowercase panel letters. Verify that PDF text is selectable and fonts are embedded TrueType, and inspect the margins for clipping.
+- Raster components meet the requested effective resolution.
 - Figure notes disclose assumptions and warnings.
 - For a named journal, current author instructions—not this skill—are the final authority on size, file format, color mode, and resolution.

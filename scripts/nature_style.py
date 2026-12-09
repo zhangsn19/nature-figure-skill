@@ -20,14 +20,16 @@ PALETTE = (
 )
 
 
-def set_style(base_font_size: float = 8.0) -> None:
+def set_style(base_font_size: float = 7.0) -> None:
     """Apply a restrained, vector-friendly scientific figure style."""
     mpl.rcParams.update({
         "font.family": "sans-serif",
         "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
         "font.size": base_font_size,
         "axes.labelsize": base_font_size,
-        "axes.titlesize": base_font_size + 1,
+        "axes.titlesize": base_font_size,
+        "figure.titlesize": base_font_size,
+        "figure.labelsize": base_font_size,
         "axes.linewidth": 0.75,
         "axes.spines.top": False,
         "axes.spines.right": False,
@@ -45,7 +47,7 @@ def set_style(base_font_size: float = 8.0) -> None:
         "patch.linewidth": 0.7,
         "figure.dpi": 150,
         "savefig.dpi": 600,
-        "savefig.bbox": "tight",
+        "savefig.bbox": None,
         "savefig.pad_inches": 0.02,
         "savefig.facecolor": "white",
         "svg.fonttype": "none",
@@ -80,14 +82,14 @@ def flatten_axes(axes) -> list:
     return list(np.asarray(axes, dtype=object).reshape(-1))
 
 
-def label_panels(axes, labels: Sequence[str] | None = None, *, x: float = -0.16, y: float = 1.06, fontsize: float = 10) -> None:
+def label_panels(axes, labels: Sequence[str] | None = None, *, x: float = -0.16, y: float = 1.06, fontsize: float = 8) -> None:
     """Add consistent lowercase panel labels in axes coordinates."""
     items = flatten_axes(axes)
     resolved = list(labels) if labels is not None else [chr(97 + i) for i in range(len(items))]
     if len(resolved) != len(items):
         raise ValueError("the number of panel labels must match the axes")
     for ax, label in zip(items, resolved):
-        ax.text(x, y, label, transform=ax.transAxes, fontsize=fontsize, fontweight="bold", va="top", ha="left")
+        ax.text(x, y, label, transform=ax.transAxes, fontsize=fontsize, fontweight="bold", fontstyle="normal", va="top", ha="left")
 
 
 def significance_text(p_value: float) -> str:
@@ -107,8 +109,8 @@ def add_significance(ax, x1: float, x2: float, y: float, p_value: float, *, heig
     ax.text((x1 + x2) / 2, y + h, text or significance_text(p_value), ha="center", va="bottom")
 
 
-def save_figure(fig, output_stem: str | Path, *, formats: Iterable[str] = ("svg", "pdf", "png"), dpi: int = 600, metadata: Mapping[str, str] | None = None) -> list[Path]:
-    """Save vector masters and a high-resolution raster preview."""
+def save_figure(fig, output_stem: str | Path, *, formats: Iterable[str] = ("svg", "pdf", "png"), dpi: int = 600, bbox_inches: str | None = None, metadata: Mapping[str, str] | None = None) -> list[Path]:
+    """Keep the designed canvas size. Pass bbox_inches="tight" to crop to the artists."""
     stem = Path(output_stem)
     stem.parent.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
@@ -117,11 +119,12 @@ def save_figure(fig, output_stem: str | Path, *, formats: Iterable[str] = ("svg"
         if fmt not in {"svg", "pdf", "png", "tif", "tiff"}:
             raise ValueError(f"unsupported output format: {raw_format}")
         path = stem.with_suffix(f".{fmt}")
-        kwargs = {"format": fmt, "bbox_inches": "tight", "facecolor": "white"}
+        kwargs = {"format": fmt, "bbox_inches": bbox_inches, "facecolor": "white"}
         if fmt in {"png", "tif", "tiff"}:
             kwargs["dpi"] = dpi
         if metadata and fmt in {"svg", "pdf", "png"}:
             kwargs["metadata"] = dict(metadata)
-        fig.savefig(path, **kwargs)
+        with mpl.rc_context({"savefig.bbox": None}):
+            fig.savefig(path, **kwargs)
         written.append(path)
     return written

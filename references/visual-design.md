@@ -5,7 +5,8 @@ Use this guide to make restrained editorial figures. Adapt to the data and the t
 ## Canvas and typography
 
 - Common starting widths: 89 mm for one column and 183 mm for two columns. Choose height from content; avoid needlessly square panels.
-- Design at final publication size. Typical final text is 7–9 pt, with panel labels around 9–11 pt and bold.
+- For Nature figures use 5–7 pt text at final size and upright, bold, lowercase 8 pt panel letters. The helper defaults to 7 pt labels and 6 pt ticks. For supplementary information, check the target journal’s supplement instructions and use these print settings when matching the main figures. [Nature text and export specifications](https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/)
+- Match the exported canvas to the intended column width. Reserve space inside its margins for labels and legends. Tight cropping changes the physical size. [Nature panel dimensions](https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/)
 - Use a neutral sans-serif typeface consistently. Use mathematical notation only where it adds meaning.
 - Prefer sentence case and concise axis labels with units, for example `Concentration (µM)`.
 - Place panel labels `a`, `b`, `c` consistently at the upper-left. Panel order should match the narrative and caption.

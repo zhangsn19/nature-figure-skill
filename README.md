@@ -49,7 +49,7 @@ For multi-panel or domain-specific figures, import `scripts/nature_style.py` int
 
 ## Scope
 
-This skill is for quantitative, data-grounded figures. It deliberately avoids fabricated data, decorative scientific illustration, and image edits that could compromise scientific evidence. A named journal's current author instructions remain authoritative for exact submission requirements.
+This skill supports quantitative data figures and methods schematics grounded in documented experimental configurations. It deliberately avoids fabricated data, decorative scientific illustration, and image edits that could compromise scientific evidence. A named journal's current author instructions remain authoritative for exact submission requirements.
 
 ## License
 
